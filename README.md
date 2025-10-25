@@ -30,7 +30,7 @@ This project implements two ETL (Extract, Transform, Load) data pipelines using 
    Open your terminal and change to the main project directory (the folder containing the docker-compose.yml file).  
    cd path/to/proyek-etl-lion
 
-3. **Configure MySQL Password (IMPORTANT):**  
+3. **Configure MySQL Password:**  
    * Open the docker-compose.yml file with a text editor.  
    * Find the lines containing MYSQL\_ROOT\_PASSWORD: (in three places: under services.db.environment, services.etl.environment, and services.db.healthcheck.test).  
    * **Replace the value 'minanabd'** (or any other default password) with a strong and secure MySQL root password of your choice.  
