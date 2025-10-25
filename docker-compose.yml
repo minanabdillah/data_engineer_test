@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: mysql_db
+    environment:
+      MYSQL_ROOT_PASSWORD: 'minanabd' 
+      MYSQL_DATABASE: 'lion_parcel_db'
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./mysql_init:/docker-entrypoint-initdb.d
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pminanabd"]
+      interval: 10s  
+      timeout: 5s     
+      retries: 5      
+      start_period: 30s 
+  etl:
+    build:
+      context: ./etl_script
+      dockerfile: Dockerfile
+    command: ["python", "main.py"] 
+    container_name: etl_processor
+    environment:
+      - MYSQL_ROOT_PASSWORD=minanabd 
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_USER=root
+      - DB_NAME=lion_parcel_db
+      - WAREHOUSE_PATH=/app/output/lion_warehouse.duckdb
+      - JSON_SOURCE_DIR=/app/json_data
+
+    depends_on:
+      db:
+        condition: service_healthy 
+    volumes:
+      - ./output:/app/output
+      - ./json_data:/app/json_data:ro
+
+volumes:
+  mysql_data:
