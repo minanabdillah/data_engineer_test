@@ -17,14 +17,14 @@ This project implements two ETL (Extract, Transform, Load) data pipelines using 
 
 ## **Prerequisites**
 
-* **Docker Desktop:** Ensure Docker Desktop is installed and running on your computer. Download from the [official Docker website](https://www.docker.com/products/docker-desktop/).  
+* **Docker Desktop:** Ensure Docker Desktop is installed and running on your computer. 
 * **Git:** (Optional, if cloning from a Git repository).  
 * **Terminal/Command Prompt:** You need access to a terminal or command prompt.
 
 ## **Setup**
 
 1. **Get the Code:**  
-   * If using Git: git clone \<Your repository URL\>  
+   * If using Git: git clone 
    * Or, download this project's files as a ZIP and extract them.  
 2. Navigate to Project Folder:  
    Open your terminal and change to the main project directory (the folder containing the docker-compose.yml file).  
